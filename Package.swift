@@ -36,7 +36,11 @@ let package = Package(
             path: "MoonPad/Input/VLua",
             exclude: [
                 "lua",
-                "VLuaWidgetHost.swift"
+                "VLuaWidgetHost.swift",
+                "VLuaDebug.h",
+                "VLuaDebug.m",
+                "VLuaDebugHUD.h",
+                "VLuaDebugHUD.m"
             ]
         ),
         .testTarget(

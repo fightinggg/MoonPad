@@ -9,8 +9,6 @@
 
 #include "lprefix.h"
 
-/* VLA patch: include <time.h> before other libc headers so Xcode modules resolve it */
-#include <time.h>
 
 
 #include <stddef.h>
@@ -72,7 +70,7 @@ typedef struct LG {
 
 static unsigned int luai_makeseed (lua_State *L) {
   char buff[3 * sizeof(size_t)];
-  unsigned int h = cast_uint(time(NULL));
+  unsigned int h = cast_uint((size_t)L);  /* VLA patch: was time(NULL), avoid <time.h> in Xcode C build */
   int p = 0;
   addbuff(buff, p, L);  /* heap variable */
   addbuff(buff, p, &h);  /* local variable */

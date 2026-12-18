@@ -9,8 +9,6 @@
 
 #include "lprefix.h"
 
-/* VLA patch: include <time.h> before other libc headers so Xcode modules resolve it */
-#include <time.h>
 
 
 #include <float.h>
@@ -628,7 +626,7 @@ static void setseed (lua_State *L, Rand64 *state,
 ** randomization).
 */
 static void randseed (lua_State *L, RanState *state) {
-  lua_Unsigned seed1 = (lua_Unsigned)time(NULL);
+  lua_Unsigned seed1 = (lua_Unsigned)random()  /* VLA patch: was time(NULL) */;
   lua_Unsigned seed2 = (lua_Unsigned)(size_t)L;
   setseed(L, state->s, seed1, seed2);
 }
