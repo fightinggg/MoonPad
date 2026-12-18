@@ -130,12 +130,8 @@
 
 
 #if !defined(l_system)
-#if defined(LUA_USE_IOS)
-/* Despite claiming to be ISO C, iOS does not implement 'system'. */
+/* VLA patch: iOS does not implement 'system', even when LUA_USE_IOS is not set */
 #define l_system(cmd) ((cmd) == NULL ? 0 : -1)
-#else
-#define l_system(cmd)	system(cmd)  /* default definition */
-#endif
 #endif
 
 
