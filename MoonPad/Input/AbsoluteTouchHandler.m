@@ -93,13 +93,13 @@ static int mouseButtonForCursorMove = BUTTON_LEFT;
     
     if([self touchDidntMoveOnScreen:movingTouchLocation]){
         if(_delayMouseLeftClick){
-            LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
-            if(mouseButtonForCursorMove!=BUTTON_LEFT) LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, mouseButtonForCursorMove);
+            VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
+            if(mouseButtonForCursorMove!=BUTTON_LEFT) VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, mouseButtonForCursorMove);
         }
-        LiSendMouseButtonEvent(BUTTON_ACTION_PRESS, BUTTON_RIGHT);
+        VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_PRESS, BUTTON_RIGHT);
         dispatch_time_t delayShort = dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.01 * NSEC_PER_SEC));
         dispatch_after(delayShort, dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-            LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_RIGHT);
+            VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_RIGHT);
             self->rightButtonClicked = true;
         });
     }
@@ -143,7 +143,7 @@ static int mouseButtonForCursorMove = BUTTON_LEFT;
     
     // Press the left button down
     if(!_delayMouseLeftClick){
-        LiSendMouseButtonEvent(BUTTON_ACTION_PRESS, BUTTON_LEFT); //deprecated
+        VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_PRESS, BUTTON_LEFT); //deprecated
     }
     
     // Start the long press timer
@@ -162,10 +162,10 @@ static int mouseButtonForCursorMove = BUTTON_LEFT;
 
 - (void)pauseLeftButtonDrag{
     if(dragButtonDown){
-        LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
+        VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
         dispatch_time_t delay = dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.05 * NSEC_PER_SEC));
         dispatch_after(delay, dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-            LiSendMouseButtonEvent(BUTTON_ACTION_PRESS, mouseButtonForCursorMove);
+            VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_PRESS, mouseButtonForCursorMove);
         });
     }
 }
@@ -184,7 +184,7 @@ static int mouseButtonForCursorMove = BUTTON_LEFT;
     currentTouchesCount = currentTouches.count;
     
     if(currentTouchesCount == 2){
-        if(mouseButtonForCursorMove!=BUTTON_LEFT) LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, mouseButtonForCursorMove);
+        if(mouseButtonForCursorMove!=BUTTON_LEFT) VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, mouseButtonForCursorMove);
         if(passthroughGestures) [TouchPadGestureHandler handleGestureIn:streamView with:event];
     }
      
@@ -203,7 +203,7 @@ static int mouseButtonForCursorMove = BUTTON_LEFT;
         NSTimeInterval dragDelay = mouseButtonForCursorMove == BUTTON_LEFT ? leftClickTimeThreshold : 0;
         
         if(_delayMouseLeftClick && (CACurrentMediaTime()-touchBeganTimeStamp>dragDelay) && !dragButtonDown){
-            LiSendMouseButtonEvent(BUTTON_ACTION_PRESS, mouseButtonForCursorMove);
+            VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_PRESS, mouseButtonForCursorMove);
             dragButtonDown = true;
         }
     }
@@ -215,7 +215,7 @@ static int mouseButtonForCursorMove = BUTTON_LEFT;
     [longPressTimer invalidate];
     longPressTimer = nil;
     
-    if(TouchPadGestureHandler.ctrlDown) LiSendKeyboardEvent(CommandManager.keyboardButtonMappings[@"CTRL"].shortValue,KEY_ACTION_UP,0);
+    if(TouchPadGestureHandler.ctrlDown) VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings[@"CTRL"].shortValue,KEY_ACTION_UP,0);
     
     if(touchPointSpawnedAtUpperScreenEdge) return; // we're done here. this touch event will not be sent to the remote PC.
     
@@ -242,17 +242,17 @@ static int mouseButtonForCursorMove = BUTTON_LEFT;
                 if([self touchDidntMoveOnScreen:touchEndLocation] && !rightButtonClicked) [self sendShortMouseLeftButtonClickEvent];
             }
             else if(!rightButtonClicked){
-                    LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
-                    if(mouseButtonForCursorMove!=BUTTON_LEFT) LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, mouseButtonForCursorMove);
-                    LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_RIGHT);
+                    VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
+                    if(mouseButtonForCursorMove!=BUTTON_LEFT) VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, mouseButtonForCursorMove);
+                    VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_RIGHT);
             }
         }
         else{
             // Left button up on finger up
-            LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
+            VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
 
             // Raise right button too in case we triggered a long press gesture
-            LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_RIGHT);
+            VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_RIGHT);
         }
                 
         lastTouchUp = [touches anyObject];
@@ -271,10 +271,10 @@ static int mouseButtonForCursorMove = BUTTON_LEFT;
     dispatch_time_t delayShort = dispatch_time(DISPATCH_TIME_NOW, (int64_t)(leftClickDelay * NSEC_PER_SEC));
     dispatch_time_t delayLong = dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.03 * NSEC_PER_SEC));
     dispatch_after(delayShort, dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        LiSendMouseButtonEvent(BUTTON_ACTION_PRESS, BUTTON_LEFT);
+        VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_PRESS, BUTTON_LEFT);
         dispatch_after(delayLong, dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-            LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
-            LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_RIGHT);
+            VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
+            VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_RIGHT);
         });
     });
 }

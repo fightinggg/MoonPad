@@ -93,7 +93,7 @@
 
     if (!self.touchpadMode) {
         [self sendAbsolutePositionForPoint:_lastPoint];
-        LiSendMouseButtonEvent(BUTTON_ACTION_PRESS, BUTTON_LEFT);
+        VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_PRESS, BUTTON_LEFT);
     }
 }
 
@@ -107,7 +107,7 @@
         CGFloat dx = (pt.x - _lastPoint.x) * self.touchpadSensitivity;
         CGFloat dy = (pt.y - _lastPoint.y) * self.touchpadSensitivity;
         if (dx != 0 || dy != 0) {
-            LiSendMouseMoveEvent((short)dx, (short)dy);
+            VLuaDebugSendMouseMoveEvent((short)dx, (short)dy);
         }
     } else {
         [self sendAbsolutePositionForPoint:pt];
@@ -117,7 +117,7 @@
 
 - (void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     if (!self.touchpadMode && _tracking) {
-        LiSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
+        VLuaDebugSendMouseButtonEvent(BUTTON_ACTION_RELEASE, BUTTON_LEFT);
     }
     _tracking = NO;
 }
@@ -2260,7 +2260,7 @@ static NSArray<NSValue *> *PlatformSourceLayoutForPreset(int preset) {
     TemporarySettings* tempSettings = [[[DataManager alloc] init] getSettings];  //StreamFrameViewController retrieve the settings here.
     safeTimer = [[SafeTimer alloc] initWithInterval:1.0/tempSettings.framerate.intValue delay:0 queueLabel:@"streamview.timer" handler:^{
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
-            LiSendKeyboardEvent(0xFF, KEY_ACTION_UP, 0);
+            VLuaDebugSendKeyboardEvent(0xFF, KEY_ACTION_UP, 0);
             // LiSendTouchEvent(LI_TOUCH_EVENT_UP, 200, 1, 1, 0, 0, 0, 0);
         });
     }];

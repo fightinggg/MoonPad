@@ -11,6 +11,7 @@
 @import ImageIO;
 
 #import "MainFrameViewController.h"
+#import "VLAPreviewViewController.h"
 #import "CryptoManager.h"
 #import "HttpManager.h"
 #import "Connection.h"
@@ -48,6 +49,7 @@
     UILabel* waterMark;
     UIBarButtonItem* _addHostButton;
     UIBarButtonItem* _helpButton;
+    UIBarButtonItem* _uiPreviewButton;
     UIBarButtonItem* _upButton;
 
     UILabel* hostViewTitleLabel;
@@ -350,7 +352,7 @@ static NSMutableSet* hostList;
     self.hostCollectionVC.view.hidden = NO;
     self.collectionView.hidden = YES;
     [self updateTitle];
-    self.navigationItem.rightBarButtonItems = @[_helpButton, _addHostButton];
+    self.navigationItem.rightBarButtonItems = @[_uiPreviewButton, _helpButton, _addHostButton];
     self.revealViewController.mainFrameIsInHostView = true;  // to allow orientation change only in app view, tell top view controller the mainframe is not in host view
 }
 
@@ -1481,6 +1483,32 @@ static NSMutableSet* hostList;
     return barItem;
 }
 
+- (UIBarButtonItem *)createUIPreviewButton {
+    UIBarButtonItem *item = [[UIBarButtonItem alloc] init];
+    if (@available(iOS 13.0, *)) {
+        UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:20 weight:UIImageSymbolWeightMedium];
+        // "keyboard" or grid icon representing the on-screen control layout
+        UIImage *image = [[UIImage systemImageNamed:@"rectangle.grid.2x2" withConfiguration:config] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        if (!image) image = [[UIImage systemImageNamed:@"keyboard" withConfiguration:config] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
+        button.frame = CGRectMake(0, 0, 34, 34);
+        button.tintColor = ThemeManager.appPrimaryColor;
+        [button setImage:image forState:UIControlStateNormal];
+        [button addTarget:self action:@selector(uiPreviewButtonTapped) forControlEvents:UIControlEventTouchUpInside];
+        item = [[UIBarButtonItem alloc] initWithCustomView:button];
+    } else {
+        item = [[UIBarButtonItem alloc] initWithTitle:@"UI" style:UIBarButtonItemStylePlain target:self action:@selector(uiPreviewButtonTapped)];
+    }
+    item.accessibilityLabel = @"离线 UI 预览";
+    return item;
+}
+
+- (void)uiPreviewButtonTapped {
+    VLAPreviewViewController *vc = [[VLAPreviewViewController alloc] init];
+    vc.modalPresentationStyle = UIModalPresentationFullScreen;
+    [self presentViewController:vc animated:YES completion:nil];
+}
+
 - (void)helpButtonTapped{
     if (@available(iOS 13.0, *)) {
         AboutViewController *aboutVC = [[AboutViewController alloc] init];
@@ -1522,6 +1550,7 @@ static NSMutableSet* hostList;
 
     self->_addHostButton = [self createAddHostButton];
     self->_helpButton = [self createHelpButton];
+    self->_uiPreviewButton = [self createUIPreviewButton];
     if (GenericUtils.liquidGlassEnabled) {
         if (@available(iOS 26.0, *)) {
             // _addHostButton.hidesSharedBackground = true;
@@ -1532,7 +1561,7 @@ static NSMutableSet* hostList;
 
 
 
-    self.navigationItem.rightBarButtonItems = @[_helpButton, _addHostButton]; // 顺序：右边靠右的是第一个
+    self.navigationItem.rightBarButtonItems = @[_uiPreviewButton, _helpButton, _addHostButton]; // 顺序：右边靠右的是第一个
 
     // Set the side bar button action. When it's tapped, it'll show the sidebar.
 

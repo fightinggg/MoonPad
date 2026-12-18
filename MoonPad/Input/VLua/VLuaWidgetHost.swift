@@ -32,7 +32,7 @@ final class VLuaWidgetHost: VLuaHost {
         accumY -= Double(iy)
         let cx = Int16(clamping: ix)
         let cy = Int16(clamping: iy)
-        LiSendMouseMoveEvent(cx, cy)
+        VLuaDebugSendMouseMoveEvent(cx, cy)
     }
 
     func vluaKeyDown(_ command: String) {
@@ -47,14 +47,14 @@ final class VLuaWidgetHost: VLuaHost {
         let cmd = command.uppercased()
         let hold = max(0.0, holdMs) / 1000.0
         if let code = CommandManager.keyboardButtonMappings[cmd] {
-            LiSendKeyboardEvent(code, Int8(KEY_ACTION_DOWN), 0)
+            VLuaDebugSendKeyboardEvent(code, Int8(KEY_ACTION_DOWN), 0)
             DispatchQueue.main.asyncAfter(deadline: .now() + hold) {
-                LiSendKeyboardEvent(code, Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(code, Int8(KEY_ACTION_UP), 0)
             }
         } else if let mcode = CommandManager.mouseButtonMappings[cmd] {
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), mcode)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), mcode)
             DispatchQueue.main.asyncAfter(deadline: .now() + hold) {
-                LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), mcode)
+                VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), mcode)
             }
         } else {
             NSLog("[VLA] unknown command in tap(): %@", command)
@@ -84,9 +84,9 @@ final class VLuaWidgetHost: VLuaHost {
     private func send(_ command: String, down: Bool) {
         let cmd = command.uppercased()
         if let code = CommandManager.keyboardButtonMappings[cmd] {
-            LiSendKeyboardEvent(code, Int8(down ? KEY_ACTION_DOWN : KEY_ACTION_UP), 0)
+            VLuaDebugSendKeyboardEvent(code, Int8(down ? KEY_ACTION_DOWN : KEY_ACTION_UP), 0)
         } else if let mcode = CommandManager.mouseButtonMappings[cmd] {
-            LiSendMouseButtonEvent(CChar(down ? BUTTON_ACTION_PRESS : BUTTON_ACTION_RELEASE), mcode)
+            VLuaDebugSendMouseButtonEvent(CChar(down ? BUTTON_ACTION_PRESS : BUTTON_ACTION_RELEASE), mcode)
         } else {
             NSLog("[VLA] unknown command: %@", command)
         }

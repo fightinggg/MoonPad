@@ -159,6 +159,9 @@
 		FEFF138BC3253061A53AD8A2 /* SkinPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9015C981926CD3E0DAC2C08B /* SkinPickerView.swift */; };
 		4439EA84DC30139BAD6EEBAE /* VLuaVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47CC2B4D70BD713E8715896E /* VLuaVM.swift */; };
 		CB2C33CC8BD884BDA2D22634 /* VLuaWidgetHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF2E8B7026D844A50D57C26 /* VLuaWidgetHost.swift */; };
+		B10000000000000000000102 /* VLuaDebug.m in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000102 /* VLuaDebug.m */; };
+		B10000000000000000000104 /* VLuaDebugHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000104 /* VLuaDebugHUD.m */; };
+		B10000000000000000000106 /* VLAPreviewViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000106 /* VLAPreviewViewController.m */; };
 		E6792770C87653D07203B552 /* lapi.c in Sources */ = {isa = PBXBuildFile; fileRef = C8DBA10AE1FC96B70C505B4D /* lapi.c */; };
 		D61ACAB6EF332D15E793DA90 /* lauxlib.c in Sources */ = {isa = PBXBuildFile; fileRef = 3EBE0CFAF1EAC237811D184C /* lauxlib.c */; };
 		E0A966312F43D2E94EC537ED /* lbaselib.c in Sources */ = {isa = PBXBuildFile; fileRef = 80FB1864C4BCB7A8D055CFCA /* lbaselib.c */; };
@@ -468,6 +471,12 @@
 		FBDE86E519F82297001C18A8 /* UIAppView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UIAppView.m; sourceTree = "<group>"; };
 		47CC2B4D70BD713E8715896E /* VLuaVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Input/VLua/VLuaVM.swift; sourceTree = "<group>"; };
 		CDF2E8B7026D844A50D57C26 /* VLuaWidgetHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Input/VLua/VLuaWidgetHost.swift; sourceTree = "<group>"; };
+		A10000000000000000000101 /* VLuaDebug.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Input/VLua/VLuaDebug.h; sourceTree = "<group>"; };
+		A10000000000000000000102 /* VLuaDebug.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Input/VLua/VLuaDebug.m; sourceTree = "<group>"; };
+		A10000000000000000000103 /* VLuaDebugHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Input/VLua/VLuaDebugHUD.h; sourceTree = "<group>"; };
+		A10000000000000000000104 /* VLuaDebugHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Input/VLua/VLuaDebugHUD.m; sourceTree = "<group>"; };
+		A10000000000000000000105 /* VLAPreviewViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VLAPreviewViewController.h; sourceTree = "<group>"; };
+		A10000000000000000000106 /* VLAPreviewViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VLAPreviewViewController.m; sourceTree = "<group>"; };
 		C8DBA10AE1FC96B70C505B4D /* lapi.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Input/VLua/lua/lapi.c; sourceTree = "<group>"; };
 		3EBE0CFAF1EAC237811D184C /* lauxlib.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Input/VLua/lua/lauxlib.c; sourceTree = "<group>"; };
 		80FB1864C4BCB7A8D055CFCA /* lbaselib.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Input/VLua/lua/lbaselib.c; sourceTree = "<group>"; };
@@ -849,6 +858,10 @@
 				97E20DE52E2164EE000D5DCA /* ImGuiRenderer.h */,
 				47CC2B4D70BD713E8715896E /* VLuaVM.swift */,
 				CDF2E8B7026D844A50D57C26 /* VLuaWidgetHost.swift */,
+				A10000000000000000000101 /* VLuaDebug.h */,
+				A10000000000000000000102 /* VLuaDebug.m */,
+				A10000000000000000000103 /* VLuaDebugHUD.h */,
+				A10000000000000000000104 /* VLuaDebugHUD.m */,
 				C8DBA10AE1FC96B70C505B4D /* lapi.c */,
 				3EBE0CFAF1EAC237811D184C /* lauxlib.c */,
 				80FB1864C4BCB7A8D055CFCA /* lbaselib.c */,
@@ -1028,6 +1041,8 @@
 				189AD2992DE7446000E24B88 /* HostCollectionViewController.m */,
 				FB89462619F646E200339C8A /* StreamFrameViewController.h */,
 				FB89462719F646E200339C8A /* StreamFrameViewController.m */,
+				A10000000000000000000105 /* VLAPreviewViewController.h */,
+				A10000000000000000000106 /* VLAPreviewViewController.m */,
 				FBD3494E19FF2174002D2A60 /* SettingsViewController.h */,
 				FBD3494F19FF2174002D2A60 /* SettingsViewController.m */,
 				FB4A23B61A9D3637004D2EF2 /* LoadingFrameViewController.h */,
@@ -1416,6 +1431,9 @@
 				8ED3725908B130CE6299B5FA /* SkinControllerManager.swift in Sources */,
 				4439EA84DC30139BAD6EEBAE /* VLuaVM.swift in Sources */,
 				CB2C33CC8BD884BDA2D22634 /* VLuaWidgetHost.swift in Sources */,
+				B10000000000000000000102 /* VLuaDebug.m in Sources */,
+				B10000000000000000000104 /* VLuaDebugHUD.m in Sources */,
+				B10000000000000000000106 /* VLAPreviewViewController.m in Sources */,
 				E6792770C87653D07203B552 /* lapi.c in Sources */,
 				D61ACAB6EF332D15E793DA90 /* lauxlib.c in Sources */,
 				E0A966312F43D2E94EC537ED /* lbaselib.c in Sources */,

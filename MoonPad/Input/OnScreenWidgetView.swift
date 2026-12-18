@@ -1393,8 +1393,8 @@ import ObjectiveC.runtime
             if(pressedButtonMask & Direction.up.rawValue == Direction.up.rawValue) {
                 showLrudDirectionIndicator(with: upIndicator)
                 switch touchPadString {
-                case "WASDPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["W"]!,Int8(KEY_ACTION_DOWN), 0)
-                case "ARROWPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["UP_ARROW"]!,Int8(KEY_ACTION_DOWN), 0)
+                case "WASDPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["W"]!,Int8(KEY_ACTION_DOWN), 0)
+                case "ARROWPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["UP_ARROW"]!,Int8(KEY_ACTION_DOWN), 0)
                 case "DPAD": self.onScreenControls?.pressDownControllerButton(UP_FLAG)
                 default: break
                 }
@@ -1402,8 +1402,8 @@ import ObjectiveC.runtime
             else{
                 self.upIndicator.isHidden = true
                 switch touchPadString {
-                case "WASDPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["W"]!,Int8(KEY_ACTION_UP), 0)
-                case "ARROWPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["UP_ARROW"]!,Int8(KEY_ACTION_UP), 0)
+                case "WASDPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["W"]!,Int8(KEY_ACTION_UP), 0)
+                case "ARROWPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["UP_ARROW"]!,Int8(KEY_ACTION_UP), 0)
                 case "DPAD": self.onScreenControls?.releaseControllerButton(UP_FLAG)
                 default: break
                 }
@@ -1411,8 +1411,8 @@ import ObjectiveC.runtime
             if(pressedButtonMask & Direction.down.rawValue == Direction.down.rawValue){
                 showLrudDirectionIndicator(with: downIndicator)
                 switch touchPadString {
-                case "WASDPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["S"]!,Int8(KEY_ACTION_DOWN), 0)
-                case "ARROWPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["DOWN_ARROW"]!,Int8(KEY_ACTION_DOWN), 0)
+                case "WASDPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["S"]!,Int8(KEY_ACTION_DOWN), 0)
+                case "ARROWPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["DOWN_ARROW"]!,Int8(KEY_ACTION_DOWN), 0)
                 case "DPAD": self.onScreenControls?.pressDownControllerButton(DOWN_FLAG)
                 default: break
                 }
@@ -1420,8 +1420,8 @@ import ObjectiveC.runtime
             else{
                 self.downIndicator.isHidden = true
                 switch touchPadString {
-                case "WASDPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["S"]!,Int8(KEY_ACTION_UP), 0)
-                case "ARROWPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["DOWN_ARROW"]!,Int8(KEY_ACTION_UP), 0)
+                case "WASDPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["S"]!,Int8(KEY_ACTION_UP), 0)
+                case "ARROWPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["DOWN_ARROW"]!,Int8(KEY_ACTION_UP), 0)
                 case "DPAD": self.onScreenControls?.releaseControllerButton(DOWN_FLAG)
                 default: break
                 }
@@ -1429,8 +1429,8 @@ import ObjectiveC.runtime
             if(pressedButtonMask & Direction.left.rawValue == Direction.left.rawValue){
                 showLrudDirectionIndicator(with: leftIndicator)
                 switch touchPadString {
-                case "WASDPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["A"]!,Int8(KEY_ACTION_DOWN), 0)
-                case "ARROWPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["LEFT_ARROW"]!,Int8(KEY_ACTION_DOWN), 0)
+                case "WASDPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["A"]!,Int8(KEY_ACTION_DOWN), 0)
+                case "ARROWPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["LEFT_ARROW"]!,Int8(KEY_ACTION_DOWN), 0)
                 case "DPAD": self.onScreenControls?.pressDownControllerButton(LEFT_FLAG)
                 default: break
                 }
@@ -1438,8 +1438,8 @@ import ObjectiveC.runtime
             else{
                 self.leftIndicator.isHidden = true
                 switch touchPadString {
-                case "WASDPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["A"]!,Int8(KEY_ACTION_UP), 0)
-                case "ARROWPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["LEFT_ARROW"]!,Int8(KEY_ACTION_UP), 0)
+                case "WASDPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["A"]!,Int8(KEY_ACTION_UP), 0)
+                case "ARROWPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["LEFT_ARROW"]!,Int8(KEY_ACTION_UP), 0)
                 case "DPAD": self.onScreenControls?.releaseControllerButton(LEFT_FLAG)
                 default: break
                 }
@@ -1447,8 +1447,8 @@ import ObjectiveC.runtime
             if(pressedButtonMask & Direction.right.rawValue == Direction.right.rawValue){
                 showLrudDirectionIndicator(with: rightIndicator)
                 switch touchPadString {
-                case "WASDPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["D"]!,Int8(KEY_ACTION_DOWN), 0)
-                case "ARROWPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["RIGHT_ARROW"]!,Int8(KEY_ACTION_DOWN), 0)
+                case "WASDPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["D"]!,Int8(KEY_ACTION_DOWN), 0)
+                case "ARROWPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["RIGHT_ARROW"]!,Int8(KEY_ACTION_DOWN), 0)
                 case "DPAD": self.onScreenControls?.pressDownControllerButton(RIGHT_FLAG)
                 default: break
                 }
@@ -1456,8 +1456,8 @@ import ObjectiveC.runtime
             else{
                 self.rightIndicator.isHidden = true
                 switch touchPadString {
-                case "WASDPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["D"]!,Int8(KEY_ACTION_UP), 0)
-                case "ARROWPAD": LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["RIGHT_ARROW"]!,Int8(KEY_ACTION_UP), 0)
+                case "WASDPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["D"]!,Int8(KEY_ACTION_UP), 0)
+                case "ARROWPAD": VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["RIGHT_ARROW"]!,Int8(KEY_ACTION_UP), 0)
                 case "DPAD": self.onScreenControls?.releaseControllerButton(RIGHT_FLAG)
                 default: break
                 }
@@ -1476,13 +1476,13 @@ import ObjectiveC.runtime
         DispatchQueue.global(qos: .userInteractive).async {
             // Logging the press event
             NSLog("Sending left mouse button press")
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_LEFT)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_LEFT)
             
             // Wait 200 ms to simulate a real button press
             DispatchQueue.global().asyncAfter(deadline: .now() + self.QUICK_TAP_TIME_INTERVAL) {
                 // If quick tap is not detected, release the button
                 if !self.quickDoubleTapDetected {
-                    LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT)
+                    VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT)
                     // NSLog("double click: first long click release")
                 }
                 else{NSLog("Left mouse button release cancelled, keep pressing down, turning into dragging...")}
@@ -1493,18 +1493,18 @@ import ObjectiveC.runtime
     
     private func sendShortMouseLeftButtonClickEvent() {
         DispatchQueue.global().asyncAfter(deadline: .now() + 0.05) {
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_LEFT)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_LEFT)
             DispatchQueue.global().asyncAfter(deadline: .now() + 0.05) {
-                LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT)
+                VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT)
             }
         }
     }
     
     private func sendMouseRightButtonClickEvent() {
         DispatchQueue.global().asyncAfter(deadline: .now() + 0.05) {
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_RIGHT)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_RIGHT)
             DispatchQueue.global().asyncAfter(deadline: .now() + 0.05) {
-                LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_RIGHT)
+                VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_RIGHT)
             }
         }
     }
@@ -1515,7 +1515,7 @@ import ObjectiveC.runtime
         
         if self.inertialScroller.handler == nil {
             self.inertialScroller.handler = {
-                LiSendMouseMoveEvent(
+                VLuaDebugSendMouseMoveEvent(
                     Int16(self.inertialScroller.vector.dx*1.7),
                     Int16(self.inertialScroller.vector.dy*1.7)
                 )
@@ -1795,14 +1795,14 @@ import ObjectiveC.runtime
                     self.sendOscButtonDownEvent(oscString: comboString)
                 }
                 if CommandManager.keyboardButtonMappings.keys.contains(comboString) {
-                    LiSendKeyboardEvent(CommandManager.keyboardButtonMappings[comboString]!,Int8(KEY_ACTION_DOWN), 0)
+                    VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings[comboString]!,Int8(KEY_ACTION_DOWN), 0)
                 }
                 if CommandManager.mouseButtonMappings.keys.contains(comboString), self.functionalButtonString != "ABSTCHDRAG" {
                     let button = Int32(CommandManager.mouseButtonMappings[comboString]!)
                     if abs(button) == 0xFF {
                         LiSendScrollEvent(button>0 ? 3 : -3)
                     }
-                    else {LiSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), button)}
+                    else {VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), button)}
                 }
                 if comboString != comboStrings.last {
                     usleep(self.comboKeyTimeIntervalMs*1000) // delay xxx ms
@@ -1818,10 +1818,10 @@ import ObjectiveC.runtime
                     self.sendOscButtonUpEvent(oscString: comboString)
                 }
                 if CommandManager.keyboardButtonMappings.keys.contains(comboString) {
-                    LiSendKeyboardEvent(CommandManager.keyboardButtonMappings[comboString]!,Int8(KEY_ACTION_UP), 0)
+                    VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings[comboString]!,Int8(KEY_ACTION_UP), 0)
                 }
                 if CommandManager.mouseButtonMappings.keys.contains(comboString) {
-                    LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), Int32(CommandManager.mouseButtonMappings[comboString]!))
+                    VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), Int32(CommandManager.mouseButtonMappings[comboString]!))
                 }
                 if comboString != comboStrings.last {
                     usleep(self.comboKeyTimeIntervalMs*1000) // delay xxx ms
@@ -2380,7 +2380,7 @@ import ObjectiveC.runtime
                 DispatchQueue.global(qos: .userInteractive).async {
                     self.weightedDeltaX = Int(self.deltaX * 1.7 * self.sensitivityFactorX)
                     self.weightedDeltaY = Int(self.deltaY * 1.7 * self.sensitivityFactorY)
-                    if self.firstTouchMoved {LiSendMouseMoveEvent(Int16(self.weightedDeltaX), Int16(self.weightedDeltaY))}
+                    if self.firstTouchMoved {VLuaDebugSendMouseMoveEvent(Int16(self.weightedDeltaX), Int16(self.weightedDeltaY))}
                     self.updateTouchLocation(touch: touch)
                 }
                 break
@@ -2389,7 +2389,7 @@ import ObjectiveC.runtime
                     self.weightedDeltaX = Int(self.deltaX * 1.7 * self.sensitivityFactorX)
                     self.weightedDeltaY = Int(self.deltaY * 1.7 * self.sensitivityFactorY)
                     if self.firstTouchMoved {
-                        LiSendMouseMoveEvent(Int16(self.weightedDeltaX), Int16(self.weightedDeltaY))
+                        VLuaDebugSendMouseMoveEvent(Int16(self.weightedDeltaX), Int16(self.weightedDeltaY))
                         self.trackballVelocity = CGPoint(x: self.weightedDeltaX, y: self.weightedDeltaY)
                         self.stopTrackballMomentum()
                     }
@@ -2492,15 +2492,15 @@ import ObjectiveC.runtime
     private func handleMousePadButtonActionUp(){
         switch self.mouseButtonAction{
         case .leftButtonDown:
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT)
         case .middleButtonDown:
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_MIDDLE)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_MIDDLE)
         case .rightButtonDown:
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_RIGHT)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_RIGHT)
         case .hovering:
             if !self.mousePointerMoved && !self.quickDoubleTapDetected {self.sendLongMouseLeftButtonClickEvent()} // deal with single tap(click)
             if self.quickDoubleTapDetected { //deal with quick double tap
-                LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT) //must release the button anyway, because the button is likely being held down since the long click turned into a dragging event.
+                VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT) //must release the button anyway, because the button is likely being held down since the long click turned into a dragging event.
                 if !self.mousePointerMoved {self.sendShortMouseLeftButtonClickEvent()}
                 self.quickDoubleTapDetected = false
             }
@@ -2516,11 +2516,11 @@ import ObjectiveC.runtime
     private func handleMousePadButtonActionDown(){
         switch mouseButtonAction{
         case .leftButtonDown:
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_LEFT)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_LEFT)
         case .middleButtonDown:
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_MIDDLE)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_MIDDLE)
         case .rightButtonDown:
-            LiSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_RIGHT)
+            VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_PRESS), BUTTON_RIGHT)
         case .noClick:
             if quickDoubleTapDetected && !self.comboButtonStrings.isEmpty {
                 self.showl3r3Indicator()
@@ -2844,16 +2844,16 @@ import ObjectiveC.runtime
                 self.onScreenControls?.updateRightTrigger(0x00)
             case "WASDPAD":
                 self.stickWheelAxis.isHidden = touchCenteredOffset
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["W"]!,Int8(KEY_ACTION_UP), 0)
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["A"]!,Int8(KEY_ACTION_UP), 0)
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["S"]!,Int8(KEY_ACTION_UP), 0)
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["D"]!,Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["W"]!,Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["A"]!,Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["S"]!,Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["D"]!,Int8(KEY_ACTION_UP), 0)
             case "ARROWPAD":
                 self.stickWheelAxis.isHidden = touchCenteredOffset
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["LEFT_ARROW"]!,Int8(KEY_ACTION_UP), 0)
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["RIGHT_ARROW"]!,Int8(KEY_ACTION_UP), 0)
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["UP_ARROW"]!,Int8(KEY_ACTION_UP), 0)
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["DOWN_ARROW"]!,Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["LEFT_ARROW"]!,Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["RIGHT_ARROW"]!,Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["UP_ARROW"]!,Int8(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["DOWN_ARROW"]!,Int8(KEY_ACTION_UP), 0)
             case "DPAD":
                 self.stickWheelAxis.isHidden = touchCenteredOffset
                 self.onScreenControls?.releaseControllerButton(LEFT_FLAG)

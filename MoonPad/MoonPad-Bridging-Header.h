@@ -6,6 +6,7 @@
 #include "Input/VLua/lua/lua.h"
 #include "Input/VLua/lua/lauxlib.h"
 #include "Input/VLua/lua/lualib.h"
+#include "Input/VLua/VLuaDebug.h"
 #import "OnScreenControls.h"
 #import "OnScreenButtonState.h"
 #import "DataManager.h"

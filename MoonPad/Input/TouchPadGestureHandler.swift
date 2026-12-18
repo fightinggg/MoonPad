@@ -34,8 +34,8 @@ import UIKit
         let currentTouches = UITouchUtil.touches(in: view, from: event)
         guard currentTouches.count == 2 else { return }
         
-        LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT)
-        LiSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_RIGHT)
+        VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_LEFT)
+        VLuaDebugSendMouseButtonEvent(CChar(BUTTON_ACTION_RELEASE), BUTTON_RIGHT)
         
         guard let touch1 = currentTouches.first else { return }
         var mutable = Array(currentTouches)
@@ -59,10 +59,10 @@ import UIKit
         if enablePinch, ctrlDownForPinch {
             let midPointDelta = hypot(midPointDeltaX, midPointDeltaY)
             if abs(originalPinchDelta) > midPointDelta*1.3, midPointDelta < 2 {
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["CTRL"]!, CChar(KEY_ACTION_DOWN), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["CTRL"]!, CChar(KEY_ACTION_DOWN), 0)
                 ctrlDown = true
             } else {
-                LiSendKeyboardEvent(CommandManager.keyboardButtonMappings["CTRL"]!, CChar(KEY_ACTION_UP), 0)
+                VLuaDebugSendKeyboardEvent(CommandManager.keyboardButtonMappings["CTRL"]!, CChar(KEY_ACTION_UP), 0)
                 ctrlDown = false
             }
         }
