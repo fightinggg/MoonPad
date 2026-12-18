@@ -1946,10 +1946,6 @@ import ObjectiveC.runtime
         }
     }
 
-    deinit {
-        vluaTimer?.invalidate()
-    }
-
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         if vluaVM != nil && !OnScreenWidgetView.editMode {
             vluaTouchesBegan(touches)
@@ -3713,6 +3709,7 @@ import ObjectiveC.runtime
     }
     
     deinit {
+        vluaTimer?.invalidate()
         print("onScreenWidgetView deinit \(self.widgetLabel) \(CACurrentMediaTime())")
     }
 }
