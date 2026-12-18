@@ -3,6 +3,9 @@
 //
 
 #include <Limelight.h>
+#include "Input/VLua/lua/lua.h"
+#include "Input/VLua/lua/lauxlib.h"
+#include "Input/VLua/lua/lualib.h"
 #import "OnScreenControls.h"
 #import "OnScreenButtonState.h"
 #import "DataManager.h"

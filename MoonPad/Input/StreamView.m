@@ -694,6 +694,7 @@ static const double X1_MOUSE_SPEED_DIVISOR = 2.5;
                     widgetView.gamepadOverlayFLag = oscProfile.gamepadOverlayEnabled;
                     [widgetView setupAtrributedText];
                     
+                    if (buttonState.vluaScript.length > 0) [widgetView setupVLuaWithScript:buttonState.vluaScript];
                     if(widgetView.isFolder && widgetView.parentSequence<0 && widgetView.autoDockIdleDuration>0) [widgetView setAutoDockEnabled:true];
                     
                     if(sequenceGenerated){

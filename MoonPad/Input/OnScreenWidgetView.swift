@@ -130,6 +130,12 @@ import ObjectiveC.runtime
     @objc public var autoTapInterval: Int = 49;
     private var autoTapTimer: SafeTimer?
     
+    // MARK: - Lua widget runtime (VLA)
+    private var vluaVM: VLuaVM?
+    private var vluaHost: VLuaWidgetHost?
+    private var vluaTimer: Timer?
+    private var vluaTouchLocations: [UITouch: CGPoint] = [:]
+    
     private let appWindow: UIView
     
     private var vibrationGenerator = UIImpactFeedbackGenerator(style: .light)
@@ -1831,7 +1837,124 @@ import ObjectiveC.runtime
         return UITouchUtil.touches(in: self, from: event).count
     }
     
+    // MARK: - Lua widget runtime (VLA)
+
+    /// Attach a Lua script to this widget.  While a script is attached (and we
+    /// are not in layout edit mode) the widget ignores the legacy
+    /// button/touchpad state machine and forwards touches to the script:
+    ///   touchesBegan  -> on_down()
+    ///   touchesMoved  -> on_move(dx, dy)   (points, relative to last move)
+    ///   touchesEnded  -> on_up()           (only when the last finger lifts)
+    ///   touchesCancelled -> on_cancel()
+    /// The script decides when to send keys through move()/key_down()/key_up()/tap().
+    @objc(setupVLuaWithScript:)
+    public func setupVLua(withScript script: String) {
+        vluaTimer?.invalidate()
+        vluaTimer = nil
+        vluaTouchLocations.removeAll()
+        self.isMultipleTouchEnabled = true
+        let host = VLuaWidgetHost(widget: self)
+        let vm = VLuaVM(id: self.cmdString.isEmpty ? "widget_\(self.sequence)" : self.cmdString,
+                        script: script,
+                        width: Double(self.bounds.width),
+                        height: Double(self.bounds.height),
+                        host: host)
+        self.vluaHost = host
+        self.vluaVM = vm
+        if let err = vm.loadError {
+            NSLog("[VLA] widget %@ script load error: %@", self.cmdString, err)
+        }
+    }
+
+    @objc public func vluaSetHighlight(_ highlighted: Bool) {
+        if Thread.isMainThread {
+            self.highlightBorder(highlighted: highlighted)
+        } else {
+            DispatchQueue.main.async { [weak self] in
+                self?.highlightBorder(highlighted: highlighted)
+            }
+        }
+    }
+
+    private func vluaTouchesBegan(_ touches: Set<UITouch>) {
+        guard let vm = vluaVM else { return }
+        let wasEmpty = vluaTouchLocations.isEmpty
+        for t in touches { vluaTouchLocations[t] = t.location(in: self) }
+        if wasEmpty, !vluaTouchLocations.isEmpty {
+            _ = vm.callDown()
+        }
+        vluaEnsureTimer()
+    }
+
+    private func vluaTouchesMoved(_ touches: Set<UITouch>) {
+        guard let vm = vluaVM else { return }
+        var dx: CGFloat = 0
+        var dy: CGFloat = 0
+        for t in touches {
+            guard let last = vluaTouchLocations[t] else { continue }
+            let p = t.location(in: self)
+            dx += p.x - last.x
+            dy += p.y - last.y
+            vluaTouchLocations[t] = p
+        }
+        if dx != 0 || dy != 0 {
+            _ = vm.callMove(dx: Double(dx), dy: Double(dy))
+        }
+        vluaEnsureTimer()
+    }
+
+    private func vluaTouchesEnded(_ touches: Set<UITouch>) {
+        guard let vm = vluaVM else { return }
+        let wasActive = !vluaTouchLocations.isEmpty
+        for t in touches { vluaTouchLocations.removeValue(forKey: t) }
+        if wasActive && vluaTouchLocations.isEmpty {
+            _ = vm.callUp()
+        }
+        vluaEnsureTimer()
+    }
+
+    private func vluaTouchesCancelled(_ touches: Set<UITouch>) {
+        guard let vm = vluaVM else { return }
+        let wasActive = !vluaTouchLocations.isEmpty
+        for t in touches { vluaTouchLocations.removeValue(forKey: t) }
+        if wasActive && vluaTouchLocations.isEmpty {
+            _ = vm.callCancel()
+        }
+        vluaEnsureTimer()
+    }
+
+    /// Runs a 60Hz timer only while the script has pending after() timers or a
+    /// finger is still on the widget.
+    private func vluaEnsureTimer() {
+        guard let vm = vluaVM else { return }
+        if !vm.hasPendingTimers && vluaTouchLocations.isEmpty {
+            vluaTimer?.invalidate()
+            vluaTimer = nil
+            return
+        }
+        if vluaTimer == nil {
+            let timer = Timer(timeInterval: 0.016, repeats: true) { [weak self] _ in
+                guard let self = self, let vm = self.vluaVM else { return }
+                _ = vm.tick()
+                if !vm.hasPendingTimers && self.vluaTouchLocations.isEmpty {
+                    self.vluaTimer?.invalidate()
+                    self.vluaTimer = nil
+                }
+            }
+            RunLoop.main.add(timer, forMode: .common)
+            vluaTimer = timer
+        }
+    }
+
+    deinit {
+        vluaTimer?.invalidate()
+    }
+
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if vluaVM != nil && !OnScreenWidgetView.editMode {
+            vluaTouchesBegan(touches)
+            return
+        }
         
         self.touchBegan = true
         self.directionPadTouchBegan = true
@@ -2168,6 +2291,10 @@ import ObjectiveC.runtime
     }
     
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if vluaVM != nil && !OnScreenWidgetView.editMode {
+            vluaTouchesMoved(touches)
+            return
+        }
         super.touchesMoved(touches, with: event)
 
         if !OnScreenWidgetView.editMode {
@@ -2610,6 +2737,10 @@ import ObjectiveC.runtime
     }
     
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if vluaVM != nil && !OnScreenWidgetView.editMode {
+            vluaTouchesCancelled(touches)
+            return
+        }
         touchesEnded(touches, with: event)
     }
     
@@ -2618,6 +2749,10 @@ import ObjectiveC.runtime
     }
     
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if vluaVM != nil && !OnScreenWidgetView.editMode {
+            vluaTouchesEnded(touches)
+            return
+        }
         self.touchBegan = false
         super.touchesEnded(touches, with: event)
                 
