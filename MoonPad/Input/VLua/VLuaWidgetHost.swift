@@ -17,7 +17,6 @@ final class VLuaWidgetHost: VLuaHost {
 
     init(widget: OnScreenWidgetView) {
         self.widget = widget
-        super.init()
     }
 
     // MARK: - VLuaHost
