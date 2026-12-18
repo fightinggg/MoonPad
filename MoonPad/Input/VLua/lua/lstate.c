@@ -9,6 +9,9 @@
 
 #include "lprefix.h"
 
+/* VLA patch: include <time.h> before other libc headers so Xcode modules resolve it */
+#include <time.h>
+
 
 #include <stddef.h>
 #include <string.h>
@@ -57,7 +60,6 @@ typedef struct LG {
 */
 #if !defined(luai_makeseed)
 
-#include <time.h>
 
 /*
 ** Compute an initial seed with some level of randomness.

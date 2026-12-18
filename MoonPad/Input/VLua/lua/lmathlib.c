@@ -9,12 +9,14 @@
 
 #include "lprefix.h"
 
+/* VLA patch: include <time.h> before other libc headers so Xcode modules resolve it */
+#include <time.h>
+
 
 #include <float.h>
 #include <limits.h>
 #include <math.h>
 #include <stdlib.h>
-#include <time.h>
 
 #include "lua.h"
 
