@@ -691,8 +691,9 @@
 #endif
 
 
-#if defined(LUA_CORE) || defined(LUA_LIB)
-/* shorter names for Lua's own use */
+/* VLA patch: always define the short names; Xcode's precompiled header /
+   explicit-module scan can see this header before LUA_CORE is defined. */
+#ifndef l_likely
 #define l_likely(x)	luai_likely(x)
 #define l_unlikely(x)	luai_unlikely(x)
 #endif
